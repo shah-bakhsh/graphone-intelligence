@@ -1,0 +1,23 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  structured:
+    format: "%(asctime)s level=%(levelname)s logger=%(name)s %(message)s"
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    formatter: structured
+    level: INFO
+    stream: ext://sys.stdout
+
+root:
+  level: INFO
+  handlers: [console]
+
+loggers:
+  graphone:
+    level: INFO
+    handlers: [console]
+    propagate: false
