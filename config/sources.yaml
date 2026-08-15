@@ -1,0 +1,152 @@
+# ---------------------------------------------------------------------------
+# Source Strategy Registry
+# Every source used by the platform must be declared here with its access
+# method, rate-limit posture, and known limitations (see docs/source-strategy.md
+# for the full write-up). Adapters read this file rather than hard-coding URLs.
+# ---------------------------------------------------------------------------
+
+research_papers:
+  - name: arxiv
+    url: http://export.arxiv.org/api/query
+    access_method: api
+    format: atom_xml
+    rate_limit: "1 request / 3 seconds (arXiv API etiquette)"
+    pagination: start/max_results offset paging
+    fields: [title, authors, summary, published, links]
+    date_field: published
+    notes: >
+      Official arXiv API. No key required. Category filters (e.g. cs.AI,
+      cs.CL, cs.LG) are used to scope collection to AI-relevant papers.
+
+  - name: paperswithcode
+    url: https://paperswithcode.com/api/v1/papers/
+    access_method: api
+    format: json
+    rate_limit: "documented public REST API, paginated"
+    pagination: page/next cursor
+    fields: [title, authors, url_abs, url_pdf, published, repository]
+    date_field: published
+    notes: >
+      Provides GitHub repository linkage directly for many papers, reducing
+      the need for separate repo-discovery heuristics.
+
+startups:
+  - name: ycombinator_companies
+    url: https://www.ycombinator.com/companies
+    access_method: html+api_fallback
+    rate_limit: "moderate; use caching + low concurrency"
+    pagination: infinite scroll (Playwright) or Algolia-backed search API
+    fields: [name, one_liner, website, batch, tags]
+    notes: >
+      Public company directory. Employee count is frequently unavailable
+      and MUST be left null rather than guessed.
+
+  - name: producthunt_makers
+    url: https://api.producthunt.com/v2/api/graphql
+    access_method: api
+    rate_limit: "GraphQL API, OAuth token, documented rate limits"
+    pagination: cursor-based
+    fields: [name, tagline, website, topics]
+    notes: Startups surfaced via launched products; cross-linked with products source.
+
+products:
+  - name: producthunt
+    url: https://api.producthunt.com/v2/api/graphql
+    access_method: api
+    format: graphql_json
+    rate_limit: "documented, OAuth token required"
+    pagination: cursor-based
+    fields: [name, tagline, url, pricing_type, makers]
+    notes: >
+      pricing_type is not always exposed; when absent, pricingModel is left
+      null with the limitation documented rather than inferred.
+
+  - name: github_trending
+    url: https://github.com/trending
+    access_method: html
+    rate_limit: "low volume, static page, cache aggressively"
+    pagination: language/since query params
+    fields: [repo_name, description, stars, language]
+    notes: Used to enrich product/tooling records with adoption signal.
+
+news:
+  - name: techcrunch_ai
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    access_method: rss
+    rate_limit: "RSS polling, low frequency"
+    date_field: pubDate
+    notes: Standard RSS with reliable pubDate.
+
+  - name: venturebeat_ai
+    url: https://venturebeat.com/category/ai/feed/
+    access_method: rss
+    rate_limit: "RSS polling"
+    date_field: pubDate
+
+  - name: mit_tech_review_ai
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    access_method: rss
+    rate_limit: "RSS polling"
+    date_field: pubDate
+
+  - name: the_verge_ai
+    url: https://www.theverge.com/ai-artificial-intelligence/rss/index.xml
+    access_method: rss
+    rate_limit: "RSS polling"
+    date_field: pubDate
+
+  - name: ars_technica_ai
+    url: https://arstechnica.com/ai/feed/
+    access_method: rss
+    rate_limit: "RSS polling"
+    date_field: pubDate
+
+jobs:
+  - name: remoteok_ai
+    url: https://remoteok.com/api?tags=ai
+    access_method: api
+    format: json
+    rate_limit: "public JSON endpoint, low volume, cache 15 min"
+    date_field: date
+    notes: First array element is metadata, not a job - must be skipped.
+
+  - name: workingnomads_ai
+    url: https://www.workingnomads.com/api/exposed_jobs/
+    access_method: api
+    format: json
+    rate_limit: "public JSON endpoint"
+    date_field: pub_date
+
+  - name: wellfound_ai
+    url: https://wellfound.com/role/ai-engineer
+    access_method: html+playwright
+    rate_limit: "JS-heavy, low concurrency, respect robots.txt"
+    date_field: relative ("posted X days ago")
+    notes: Requires relative_date_parser; freshness heuristic documented.
+
+  - name: hn_whos_hiring
+    url: https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring
+    access_method: api
+    format: json
+    rate_limit: "Algolia HN Search API, generous limits"
+    date_field: created_at
+    notes: >
+      Thread comments are treated as job postings; freshness is based on
+      comment created_at, filtered to AI-relevant keywords.
+
+  - name: github_jobs_ai_labeled_issues
+    url: https://api.github.com/search/issues
+    access_method: api
+    format: json
+    rate_limit: "GitHub REST search API, token-authenticated"
+    date_field: created_at
+    notes: >
+      Fallback source using label:"hiring" or "job" issues in curated
+      AI-community repositories, used only to supplement volume targets.
+
+github:
+  - name: github_rest_api
+    url: https://api.github.com
+    access_method: api
+    rate_limit: "5000 req/hour authenticated via GITHUB_TOKEN"
+    notes: Sole authoritative source for repository star counts.
