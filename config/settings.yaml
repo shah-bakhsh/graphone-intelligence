@@ -1,0 +1,40 @@
+# Global runtime settings. Values here are DEFAULTS; environment variables
+# (see .env.example) always take precedence at runtime via src/utils/config.py.
+
+runtime:
+  environment: development
+  timezone: UTC
+
+concurrency:
+  max_global_concurrency: 50
+  per_domain_concurrency: 5
+  request_timeout_seconds: 30
+  max_retries: 4
+  base_backoff_seconds: 1.0
+  max_backoff_seconds: 60.0
+  jitter_seconds: 0.5
+
+freshness:
+  window_hours: 24
+  reject_future_timestamps: true
+  future_tolerance_minutes: 5
+
+deduplication:
+  fingerprint_fields: [source_url, title, published_date]
+  redis_lock_ttl_seconds: 300
+
+entity_resolution:
+  auto_threshold: 0.95
+  review_threshold: 0.85
+  fuzzy_algorithm: token_sort_ratio
+
+targets:
+  research_papers_min: 1000
+  startups_min: 1000
+  products_min: 1000
+  news_sources: 5
+  job_sources: 5
+
+storage:
+  batch_insert_size: 500
+  raw_document_retention_days: 30
