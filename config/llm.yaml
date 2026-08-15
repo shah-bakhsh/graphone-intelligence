@@ -1,0 +1,41 @@
+# LLM provider chain configuration. API keys are read from environment
+# variables only (see .env.example) - never place secrets in this file.
+
+providers:
+  - name: gemini
+    module: src.llm.gemini
+    model: gemini-1.5-flash
+    priority: 1
+    max_concurrency: 8
+    timeout_seconds: 30
+
+  - name: groq
+    module: src.llm.groq
+    model: llama-3.3-70b-versatile
+    priority: 2
+    max_concurrency: 8
+    timeout_seconds: 30
+
+  - name: deepseek
+    module: src.llm.deepseek
+    model: deepseek-chat
+    priority: 3
+    max_concurrency: 8
+    timeout_seconds: 30
+
+retry:
+  max_attempts_per_provider: 3
+  base_delay_seconds: 1.0
+  max_delay_seconds: 30.0
+  jitter_seconds: 0.5
+
+chunking:
+  max_input_tokens: 6000
+  chunk_size_chars: 4000
+  chunk_overlap_chars: 200
+  priority_sections: [title, date, byline, first_paragraph, headings]
+
+extraction:
+  temperature: 0.0
+  require_json: true
+  reject_on_schema_failure: true
