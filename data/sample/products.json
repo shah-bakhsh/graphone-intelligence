@@ -1,0 +1,7 @@
+[
+  {"startupName": "OpenAI", "productName": "ChatGPT Enterprise", "tagline": "Enterprise-grade ChatGPT", "url": "https://openai.com/enterprise", "pricingModel": "ENTERPRISE", "source_url": "https://www.producthunt.com/posts/chatgpt-enterprise"},
+  {"startupName": "Anthropic", "productName": "Claude", "tagline": "AI assistant for the enterprise", "url": "https://claude.ai", "pricingModel": "FREEMIUM", "source_url": "https://www.producthunt.com/posts/claude"},
+  {"startupName": "Runway ML", "productName": "Gen-3", "tagline": "AI video generation", "url": "https://runwayml.com", "pricingModel": "PAID", "source_url": "https://www.producthunt.com/posts/runway-gen-3"},
+  {"startupName": "ElevenLabs", "productName": "ElevenLabs Voice", "tagline": "Realistic AI voices", "url": "https://elevenlabs.io", "pricingModel": "FREEMIUM", "source_url": "https://www.producthunt.com/posts/elevenlabs"},
+  {"startupName": "Unknown Startup Co", "productName": "Mystery Tool", "tagline": "A tool with no clear pricing info", "url": "https://example.com/mystery", "pricingModel": null, "source_url": "https://www.producthunt.com/posts/mystery-tool"}
+]

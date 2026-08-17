@@ -1,0 +1,7 @@
+[
+  {"entityName": "OpenAI", "website": "https://openai.com", "batch": "N/A", "tags": ["AI", "LLM"], "employeeCount": null, "source_url": "https://www.ycombinator.com/companies/openai"},
+  {"entityName": "Anthropic AI", "website": "https://anthropic.com", "batch": "N/A", "tags": ["AI", "Safety"], "employeeCount": null, "source_url": "https://www.ycombinator.com/companies/anthropic"},
+  {"entityName": "Perplexity", "website": "https://perplexity.ai", "batch": "W22", "tags": ["Search", "AI"], "employeeCount": null, "source_url": "https://www.ycombinator.com/companies/perplexity"},
+  {"entityName": "Cohere Inc", "website": "https://cohere.com", "batch": "N/A", "tags": ["NLP"], "employeeCount": 250, "source_url": "https://www.ycombinator.com/companies/cohere"},
+  {"entityName": "Together Computer", "website": "https://together.ai", "batch": "S22", "tags": ["Infra", "AI"], "employeeCount": null, "source_url": "https://www.ycombinator.com/companies/together"}
+]
