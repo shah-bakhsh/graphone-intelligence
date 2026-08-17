@@ -1,0 +1,4 @@
+[
+  {"title": "Sample AI Lab Announces New Model Release", "url": "https://example-news.com/articles/sample-ai-model-release", "summary": "A sample article summary describing a fictional model release for demo purposes only.", "full_text": "A sample article body describing a fictional model release, used only to exercise the pipeline in demo mode.", "published_date": "__RECENT_ISO__", "date_source": "JSON_LD", "source_url": "https://example-news.com/articles/sample-ai-model-release"},
+  {"title": "Sample Startup Raises Funding Round", "url": "https://example-news.com/articles/sample-startup-funding", "summary": "A sample article summary describing a fictional funding round for demo purposes only.", "full_text": "A sample article body describing a fictional funding round, used only to exercise the pipeline in demo mode.", "published_date": "__STALE_ISO__", "date_source": "META_TAG", "source_url": "https://example-news.com/articles/sample-startup-funding"}
+]

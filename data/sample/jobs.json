@@ -1,0 +1,4 @@
+[
+  {"company": "Sample AI Labs", "role": "Machine Learning Engineer", "url": "https://example-jobs.com/postings/ml-engineer-1", "remote": true, "roleFamily": "AI/ML", "published_date": "__RECENT_ISO__", "date_source": "API_FIELD", "source_url": "https://example-jobs.com/postings/ml-engineer-1"},
+  {"company": "Sample AI Labs", "role": "NLP Research Scientist", "url": "https://example-jobs.com/postings/nlp-scientist-1", "remote": false, "roleFamily": "AI/ML", "published_date": "__STALE_ISO__", "date_source": "API_FIELD", "source_url": "https://example-jobs.com/postings/nlp-scientist-1"}
+]

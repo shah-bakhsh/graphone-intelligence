@@ -1,0 +1,5 @@
+[
+  {"title": "Attention Is All You Need", "authors": ["Ashish Vaswani", "Noam Shazeer"], "paper_url": "https://arxiv.org/abs/1706.03762", "published_date": "2017-06-12T00:00:00Z", "candidate_github_urls": ["https://github.com/tensorflow/tensor2tensor"], "source_url": "https://arxiv.org/abs/1706.03762"},
+  {"title": "Language Models are Few-Shot Learners", "authors": ["Tom B. Brown", "Benjamin Mann"], "paper_url": "https://arxiv.org/abs/2005.14165", "published_date": "2020-05-28T00:00:00Z", "candidate_github_urls": [], "source_url": "https://arxiv.org/abs/2005.14165"},
+  {"title": "Denoising Diffusion Probabilistic Models", "authors": ["Jonathan Ho", "Ajay Jain"], "paper_url": "https://arxiv.org/abs/2006.11239", "published_date": "2020-06-19T00:00:00Z", "candidate_github_urls": ["https://github.com/hojonathanho/diffusion"], "source_url": "https://arxiv.org/abs/2006.11239"}
+]
