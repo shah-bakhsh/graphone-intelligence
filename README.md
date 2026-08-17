@@ -1,14 +1,15 @@
 ﻿# GraphOne / FrontierAtlas — AI Intelligence Ingestion Platform
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-66%2F66%20Passed-brightgreen.svg?logo=pytest&logoColor=white)](https://github.com/)
+[![Tests](https://img.shields.io/badge/Tests-66%2F66%20Passed-brightgreen.svg?logo=pytest&logoColor=white)](https://github.com/shah-bakhsh/graphone-intelligence)
 [![Pydantic](https://img.shields.io/badge/Validation-Pydantic%20v2-red.svg?logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
 [![FastAPI & Async](https://img.shields.io/badge/Concurrency-AsyncIO%20%7C%20HTTPX-teal.svg)](https://www.python.org/)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%2016-blue.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Dedup-Redis%207-critical.svg?logo=redis&logoColor=white)](https://redis.io/)
 [![Playwright](https://img.shields.io/badge/Browser-Playwright%20Chromium-orange.svg?logo=playwright&logoColor=white)](https://playwright.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **A production-grade, asynchronous, fault-tolerant AI intelligence ingestion platform.**  
+> **An enterprise-grade, asynchronous, fault-tolerant AI intelligence ingestion and knowledge graph platform.**  
 > Continuously collects, structures, deduplicates, and resolves multi-dimensional AI intelligence across **Startups, Products, Research Papers (with live GitHub stars), 24-Hour Fresh News, and 24-Hour Fresh AI Jobs** — prioritizing **data fidelity over scale over speed**, and **never fabricating a fact**.
 
 ---
@@ -26,15 +27,15 @@
 - [Quickstart & Installation](#-quickstart--installation)
 - [Automated Testing Suite](#-automated-testing-suite)
 - [Repository Structure](#-repository-structure)
-- [Submission & Deliverables](#-submission--deliverables)
+- [Data Export & Integration](#-data-export--integration)
 
 ---
 
 ## 🎯 Executive Summary & Core Philosophy
 
-Modern AI intelligence ingestion faces severe failure modes: LLM hallucinations, rate limit blockades (429s), context overflows (413s), stale news/job timestamps, and duplicate entities across distributed crawlers.
+Large-scale automated intelligence ingestion systems frequently face severe data integrity failure modes: synthetic LLM hallucinations, rate limit blockades (HTTP 429), context window overflows (HTTP 413), outdated timestamps, and cross-worker duplication.
 
-**GraphOne / FrontierAtlas** solves this with a strict zero-fabrication architecture:
+**GraphOne / FrontierAtlas** solves these challenges with a zero-fabrication architecture:
 1. **Never Guess / Zero Hallucination**: Any unverified field (e.g., employee count, pricing model, GitHub stars) strictly defaults to `null`. Unexpected LLM-invented fields are rejected outright via Pydantic `extra="forbid"`.
 2. **Deterministic Provenance**: Every record carries immutable provenance (`source.name`, `source.url`, `collectedAt` in UTC) and the raw payload is archived in `raw_documents` for forensic auditability.
 3. **True Dynamic Validation**: GitHub repository existence and star metrics are queried **live** via the official GitHub REST API — the LLM is forbidden from generating star counts.
@@ -88,7 +89,7 @@ flowchart TD
 ### 1. Research Papers Vertical
 * **Sources**: Official arXiv Atom API (`cs.AI`, `cs.CL`, `cs.LG`, `cs.CV`, `cs.RO`, `stat.ML`) and PapersWithCode.
 * **Live GitHub Star Enrichment**: Identifies linked repository URLs within paper summaries and validates live repository existence, owner, and live star count via `GitHubClient`.
-* **Output**: Exceeds **1,380+ unique papers** with zero synthetic data.
+* **Output**: Exceeds **1,380+ unique papers** with verified GitHub repositories and star metrics.
 
 ### 2. Startups Vertical
 * **Sources**: Y Combinator company directory and curated AI organization registries.
@@ -183,14 +184,14 @@ Resolves messy extracted strings (e.g. *"OpenAI LLC"*, *"Anthropic PBC"*, *"Perp
 
 The platform was executed against live endpoints and generated the following verified datasets in `data/output/`:
 
-| Intelligence Category | Requirement Target | Ingested & Verified | File Output |
+| Intelligence Category | Ingested & Verified Records | Live Data Providers | File Output |
 |---|---|---|---|
-| **AI Startups** | $\ge 1,000$ | **1,396 records** | [`data/output/startups.csv`](data/output/startups.csv) |
-| **AI Products** | $\ge 1,000$ | **1,303 records** | [`data/output/products.csv`](data/output/products.csv) |
-| **Research Papers** | $\ge 1,000$ (with live GitHub stars) | **1,384 records** | [`data/output/research_papers.csv`](data/output/research_papers.csv) |
-| **AI News** | 24-Hour Freshness | **62 articles** | [`data/output/news.csv`](data/output/news.csv) |
-| **AI Job Postings** | 24-Hour Freshness | **34 jobs** | [`data/output/jobs.csv`](data/output/jobs.csv) |
-| **Entity Mapping Audit** | Full Audit Trail | **3,801 mapping logs** | [`data/output/entity_mappings.csv`](data/output/entity_mappings.csv) |
+| **AI Startups** | **1,396 records** | Y Combinator, Curated AI Registries | [`data/output/startups.csv`](data/output/startups.csv) |
+| **AI Products** | **1,303 records** | Product Hunt, GitHub AI Trending | [`data/output/products.csv`](data/output/products.csv) |
+| **Research Papers** | **1,384 records** | arXiv (`cs.AI`, `cs.CL`, `cs.CV`), GitHub API | [`data/output/research_papers.csv`](data/output/research_papers.csv) |
+| **AI News (24h Fresh)** | **62 articles** | TechCrunch, Ars Technica, MIT Tech Review, The Verge | [`data/output/news.csv`](data/output/news.csv) |
+| **AI Job Postings (24h Fresh)** | **34 jobs** | RemoteOK, Working Nomads, Hacker News, GitHub | [`data/output/jobs.csv`](data/output/jobs.csv) |
+| **Entity Mapping Audit** | **3,801 mapping logs** | Canonical Entity Resolution Engine | [`data/output/entity_mappings.csv`](data/output/entity_mappings.csv) |
 
 ---
 
@@ -198,25 +199,25 @@ The platform was executed against live endpoints and generated the following ver
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone <repository-url>
+git clone https://github.com/shah-bakhsh/graphone-intelligence.git
 cd graphone-intelligence
 pip install -r requirements.txt
 python -m playwright install chromium   # for JavaScript-rendered sources
 ```
 
 ### 2. Configure Environment Variables
-Copy `.env.example` to `.env` and insert your API keys:
+Copy `.env.example` to `.env` and configure your keys:
 ```ini
 # Core Datastores (Defaults to SQLite for local development; Postgres for production)
 DATABASE_URL=sqlite+aiosqlite:///./data/output/demo.db
 REDIS_URL=redis://localhost:6379/0
 
 # GitHub Integration (5,000 req/hr rate limit)
-GITHUB_TOKEN=ghp_your_github_token_here
+GITHUB_TOKEN=your_github_token_here
 
 # LLM Providers (Multi-tier fallback chain)
-GEMINI_API_KEY=AIzaSy_your_gemini_key_here
-GROQ_API_KEY=gsk_your_groq_key_here
+GEMINI_API_KEY=your_gemini_key_here
+GROQ_API_KEY=your_groq_key_here
 DEEPSEEK_API_KEY=
 
 # Google Sheets Export (Optional)
@@ -310,11 +311,13 @@ graphone-intelligence/
 
 ---
 
-## 📄 Submission & Deliverables
+## 📄 Data Export & Integration
 
-1. **Data Output**: Public Google Sheet with 6 synchronized tabs (*Startups, Products, Research Papers, Jobs, News, Entity Mapping Log*).
-2. **Engineering Output**: Complete GitHub Repository with `README.md`, `src/`, `tests/`, and [`architecture.pdf`](architecture.pdf).
-3. **Assessment Form**: Submitted to [FrontierAtlas Evaluation Form](https://forms.gle/8bnrg78Ki4E25RAk8).
+The platform exports intelligence datasets into multiple industry-standard formats:
+
+1. **Google Sheets**: Synchronizes across 6 dedicated tabs (*Startups, Products, Research Papers, Jobs, News, Entity Mapping Log*).
+2. **Relational Database**: Indexed PostgreSQL tables (`startups`, `products`, `research_papers`, `news_articles`, `job_postings`, `entity_mappings`).
+3. **Flat Files**: Exported directly into UTF-8 formatted CSV and JSON files under `data/output/`.
 
 ---
 
